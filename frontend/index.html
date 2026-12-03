@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Объяво — удобный сервис частных объявлений. Покупайте, продавайте и находите нужное рядом.">
+  <title>Объяво — частные объявления</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="Объяво — главная"><span class="brand-mark">о</span><span>объяво</span></a>
+        <form class="header-search" id="header-search"><span class="search-icon">⌕</span><input id="global-query" placeholder="Найти что-нибудь хорошее..." aria-label="Поиск объявлений"><button type="submit">Найти</button></form>
+        <nav class="header-actions" id="header-actions" aria-label="Основная навигация"></nav>
+      </div>
+    </header>
+    <main id="view" class="page-wrap"><div class="loading-state">Загружаем объявления…</div></main>
+    <footer class="site-footer"><div class="footer-inner"><div class="brand footer-brand"><span class="brand-mark">о</span><span>объяво</span></div><span>Находить нужное. Отдавать лишнее.</span><span>Учебный проект · 2026</span></div></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+services:
+  obyavo:
+    build: .
+    container_name: obyavo-coursework
+    ports: ["8000:8000"]
+    environment:
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-secret-before-deployment}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-720}
+      DATABASE_URL: sqlite:////data/board.db
+      CORS_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+    volumes: ["obyavo_data:/data"]
+    restart: unless-stopped
+volumes:
+  obyavo_data:

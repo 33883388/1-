@@ -1,0 +1,13 @@
+digraph ER {
+  graph [rankdir=LR, splines=ortho, nodesep=0.55, ranksep=0.85, bgcolor="white", pad=0.25, fontname="Arial", label="ER-диаграмма базы данных сервиса «Объяво»", labelloc=t, fontsize=18];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, color="#626b80", penwidth=1.4, arrowsize=0.8];
+  users [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#6256e8"><FONT COLOR="white"><B>users</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">email : VARCHAR(255) UNIQUE</TD></TR><TR><TD ALIGN="LEFT">password_hash : VARCHAR(255)</TD></TR><TR><TD ALIGN="LEFT">display_name : VARCHAR(80)</TD></TR><TR><TD ALIGN="LEFT">role : VARCHAR(20)</TD></TR><TR><TD ALIGN="LEFT">is_active : BOOLEAN</TD></TR><TR><TD ALIGN="LEFT">created_at : DATETIME</TD></TR></TABLE> >];
+  categories [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#6256e8"><FONT COLOR="white"><B>categories</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">name : VARCHAR(80) UNIQUE</TD></TR><TR><TD ALIGN="LEFT">slug : VARCHAR(80) UNIQUE</TD></TR><TR><TD ALIGN="LEFT">description : VARCHAR(250)</TD></TR></TABLE> >];
+  ads [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#6256e8"><FONT COLOR="white"><B>ads</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">title : VARCHAR(120)</TD></TR><TR><TD ALIGN="LEFT">description : TEXT</TD></TR><TR><TD ALIGN="LEFT">price : INTEGER</TD></TR><TR><TD ALIGN="LEFT">location : VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">contact_phone : VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">status : VARCHAR(20)</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> category_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">created_at / updated_at</TD></TR></TABLE> >];
+  favorites [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#6256e8"><FONT COLOR="white"><B>favorites</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id : INTEGER</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> ad_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">created_at : DATETIME</TD></TR><TR><TD ALIGN="LEFT">UNIQUE(user_id, ad_id)</TD></TR></TABLE> >];
+  users -> ads [label="1 : N", arrowhead=vee, arrowtail=none];
+  categories -> ads [label="1 : N", arrowhead=vee];
+  users -> favorites [label="1 : N", arrowhead=vee];
+  ads -> favorites [label="1 : N", arrowhead=vee];
+}

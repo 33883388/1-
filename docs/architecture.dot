@@ -1,0 +1,17 @@
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.55, ranksep=0.65, fontname="Arial", label="Компонентная архитектура сервиса «Объяво»", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#d7d9e8", fillcolor="#f6f7fb", fontcolor="#182033", margin="0.18,0.12"];
+  edge [fontname="Arial", fontsize=9, color="#626b80", arrowsize=0.8];
+  browser [label="Клиентский браузер\nHTML / CSS / Vanilla JavaScript", fillcolor="#eeedff"];
+  spa [label="SPA-интерфейс\nHash Router · Fetch API · LocalStorage", fillcolor="#eeedff"];
+  api [label="FastAPI REST API\nМаршруты · Pydantic · OpenAPI", fillcolor="#e4f6ed"];
+  auth [label="Аутентификация и авторизация\nJWT · PBKDF2 · роли user/admin", fillcolor="#fff2df"];
+  orm [label="Слой доступа к данным\nSQLAlchemy ORM · ограничения и индексы", fillcolor="#e4f6ed"];
+  db [shape=cylinder, label="SQLite\nusers · categories · ads · favorites", fillcolor="#edf3ff"];
+  browser -> spa [label="Отображение страниц"];
+  spa -> api [label="HTTP / JSON"];
+  api -> auth [label="Bearer token"];
+  api -> orm [label="Бизнес-операции"];
+  auth -> orm [label="Проверка пользователя"];
+  orm -> db [label="SQL"];
+}
